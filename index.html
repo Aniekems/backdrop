@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="utf-8">
+
+
+        <style>
+            div.divSub {
+                display: none;
+            }
+            .gridding {
+                display: grid;
+                grid-template-columns: 80vw 20vw;
+                overflow: hidden;
+            }
+            img {
+                width: 400px;
+                height: 400px;
+                display: block;
+            }
+            div.backdrop  {
+                display: none;
+                position: fixed;
+                top: 0; left: 0;
+                width: 80vw; height: 100vh;
+                justify-content: center;
+                background-color: rgb(0,0,0,0.9);
+            }
+            div.modal {
+                display: flex;
+                justify-content: center;
+            }
+            div.modal img {
+                height: 92vh;
+                width: 50vw;
+            }
+            .styling {
+                background-color: black;
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 37px;
+                height: 37px;
+                font-size: 16px;
+                text-decoration: none;
+                position: fixed;
+                left: 15px;
+                top: 7px;
+                cursor: pointer;
+                padding: 5px;
+            }
+            
+            .stylingThree {
+                background-color: black;
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+                text-decoration: none;
+                position: fixed;
+                right: 450px;
+                top: 7px;
+                cursor: pointer;
+            }
+            .hidden {
+                display: none;
+            }
+            
+            .fullWidth {
+                width: 100vw;
+            }
+            div.finalA, div.finalB {
+                display: none;
+            }
+            .tooltipA {
+                background-color: black;
+                color: white;
+                position: fixed;
+                padding: 2px;
+                margin: -2px;
+            }
+            
+            @media screen and (max-width: 600px) {
+                
+                body {
+                    display: grid;
+                    grid-template-columns: 100vw;
+                    margin: 0;
+                    
+                }
+                  img {
+                width: 300px;
+                height: 300px;
+                display: block;
+            }
+                div.divSub {
+                    display: none;
+                }
+                 div.backdrop  {
+                display: none;
+                position: fixed;
+                top: 0; left: 0;
+                width: 100vw; height: 100vh;
+                justify-content: center;
+                align-items: center;
+                background-color: rgb(0,0,0,0.9) ;
+                min-width: 100%;
+                min-height: 100%;
+                overflow: hidden;
+            }
+            div.modal {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                height: 100%;
+
+                
+
+            }
+            div.modal img {
+                  max-width: 80vw;
+                  max-height: calc(900vh - 5px); /* Use almost full height */
+                  width: auto;
+                 height: 600px;
+            object-fit: fill;
+            
+    
+                
+            }
+            div.first, div.last {
+                display: none;
+            }
+            div.finalA {
+                position: fixed;
+                top: 12px;
+                left: 15px;
+                background-color: black;
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+                text-decoration: none;
+                position: fixed;
+                cursor: pointer;
+            }
+            div.finalB {
+                position: fixed;
+                top: 12px;
+                right: 17px;
+                background-color: black;
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+                text-decoration: none;
+                cursor: pointer;
+                padding-left: 0.1px;
+                padding-right: 0.1px;
+            }
+            div.finalB span {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                width: 100%;
+            }
+            div.finalB span a {
+             align-self: flex-start;
+        }
+            
+
+              .tooltipA {
+                background-color: black;
+                color: white;
+                position: fixed;
+                padding: 2px;
+                margin: -2px;
+            }
+
+            .styleNotice {
+                background-color: white;
+                font-family: 'Courier New', Courier, monospace;
+                border-radius: 10px;
+                width: 100px;
+                font-weight: bold;
+                padding: 13px 7px;
+                position: fixed;
+                z-index: 1;
+                margin-left: -87px;
+                margin-top: 15px;
+                cursor: pointer;
+                
+            }
+
+            .hideMe {
+                display: none;
+            }
+            
+                
+            }
+            @media screen and (max-width: 1400px) {
+    .stylingThree {
+        position: fixed;
+        right: 285px !important;
+    }
+}
+
+ @media screen and (max-width: 945px) {
+    .stylingThree {
+        position: fixed;
+        right: 190px !important;
+    }
+}
+
+@media screen and (max-width: 362px) {
+  div.modal img {
+    height: 280px; /* or any value that fits your design */
+    width: auto;
+    max-width: 100vw;
+    object-fit: fill;
+  }
+}
+
+
+                
+            
+            
+            
+        </style>
+    </head>
+    <body>
+        <div>
+        <img src="melody.jpg">
+    
+        <img src="melody2.jpg">
+        <div class="backdrop">
+            <div class="modal">
+
+            </div>
+           <div class="first"> <span><a>X</a></span></div>
+            <div class="last"><span><a>>></a></span></div>
+            <div class="finalA"> <span><a>X</a></span></div>
+            <div class="finalB"><span><a>...</a></span></div>
+        </div>
+        </div>
+        <div class="divSub">
+            <p>And what are you man</p>
+            <a href="us.mp4" download="anies.mp4">Download/abi stream us Video</a>
+        </div>
+        <script>
+            const img = document.querySelector('img');
+            const bckdrp = document.querySelector('div.backdrop');
+            const modal = document.querySelector('div.modal');
+             const firstDiv = document.querySelector('div.first');
+             const thirdDiv = document.querySelector('div.last');
+             const divB = document.querySelector('div.divSub');
+              const body = document.querySelector('body');
+              const finalA = document.querySelector('div.finalA');
+              const finalB = document.querySelector('div.finalB');
+              let notice;
+              let isDivBHidden = false;
+              let link = thirdDiv.querySelector('a');
+              let hover;
+              let hover2;
+              let hover3;
+              let hover4;
+              let finale
+
+              
+              
+
+
+            document.addEventListener('click', (event) => {
+               
+                if (event.target.closest('img')) {
+                    divB.classList.remove('divSub');
+                body.classList.add('gridding');
+                    bckdrp.style.display = 'flex';
+                    let existingImg = modal.querySelector('img');
+                    if (existingImg) {
+                        existingImg.src = event.target.src;
+                    } else {
+                        const targetImage = document.createElement('img');
+                    targetImage.src = event.target.src;
+                    modal.append(targetImage);
+                    }
+                   
+                    firstDiv.classList.add('styling');
+                    thirdDiv.classList.add('stylingThree');
+                    
+                    divB.classList.remove('hidden');
+                    body.classList.remove('full-width');
+                     isDivBHidden = false;
+                     link.textContent = '>>';
+                     finalB.classList.remove('hideMe');
+                        if (event.target.closest('.backdrop')) {
+                            if (notice) 
+                            notice.style.display = 'none';
+                        }
+
+                        
+                     
+
+                      if (notice && notice.style.display == 'none') {
+                            finalB.style.display = 'inline-block';
+                        }
+
+                        if (window.innerWidth <= 600) {
+                            divB.classList.add('hideMe');
+                         
+            }
+            if (finale) {
+                divB.style.visibility = 'visible';
+                finale = false
+            }
+                }
+        })
+        
+
+            firstDiv.addEventListener('click', (event) => {
+                bckdrp.style.display = 'none';
+                divB.classList.add('hidden')
+                body.classList.remove('gridding'); 
+                isDivBHidden = false; // Reset state
+                link.textContent = '>>'; // Reset content
+                
+            })
+
+            bckdrp.addEventListener('click', (event) => {
+                if (window.innerWidth >= 600) {
+                  if (event.target === bckdrp ) { // Only hide if clicking the backdrop itself
+                    bckdrp.style.display = 'none';
+                    divB.classList.add('hidden');
+                    body.classList.remove('gridding');
+                    isDivBHidden = false; // Reset state
+                  }
+                } 
+                   
+})
+
+               thirdDiv.addEventListener('click', () => {
+                if (isDivBHidden) {
+                      divB.classList.remove('hidden');
+                    body.classList.add('gridding');
+                    bckdrp.style.width = '80vw';
+                    link.textContent = '>>';
+                    isDivBHidden = false;
+                    thirdDiv.style.right = '420px';
+                    
+                    
+                } else {
+                    
+                    body.classList.remove('gridding');
+                    bckdrp.style.width = '100vw';
+                    link.textContent = '<<';
+                    isDivBHidden = true;
+                    thirdDiv.style.setProperty('right', '20px', 'important');  // Use this instead of style.right = '20px'
+                    
+                }
+            });
+             thirdDiv.addEventListener('touchstart', (event) => {
+        let positionA = thirdDiv.getBoundingClientRect();
+        hover = document.createElement('span');
+         if (event.target.textContent.trim() == '<<') {
+                        hover.innerHTML = 'Show';
+                        } else if (event.target.textContent.trim() == '>>') {
+                             hover.innerHTML = 'Hide';
+                        }
+                        hover.classList.add('tooltipA');
+                        hover.style.top = positionA.bottom + 5 + 'px';
+                        hover.style.left = positionA.left  - 3 + 'px';
+                        document.body.append(hover);
+                        if (hover && hover.parentNode) {
+                            // Add a timeout to automatically hide the tooltip after a delay (like 1 second)
+                            setTimeout(() => {
+                                if (hover && hover.parentNode) {
+                                hover.style.display = 'none';
+                                }
+                            }, 200);
+                        }
+                    })
+                     
+                     thirdDiv.addEventListener('touchend', (event) => {
+                        if (hover && hover.parentNode) {
+                            hover.style.display = 'none';
+                        }
+                     });
+                      
+                      thirdDiv.addEventListener('touchcancel', (event) => {
+                        // Also hide on touch cancel (when touch is interrupted)
+                        if (hover && hover.parentNode) {
+                            hover.style.display = 'none';
+                        }
+                     })
+     
+    
+   
+
+firstDiv.addEventListener('touchend', (event) => {
+    // Hide the tooltip when touch ends
+    if (hover2 && hover2.parentNode) {
+        hover2.style.display = 'none';
+    }
+});
+
+firstDiv.addEventListener('touchcancel', (event) => {
+    // Also hide on touch cancel (when touch is interrupted)
+    if (hover2 && hover2.parentNode) {
+        hover2.style.display = 'none';
+    }
+});
+            thirdDiv.addEventListener('mouseover', (event) => {
+                        let positionA = thirdDiv.getBoundingClientRect();
+                        hover = document.createElement('span');
+                        if (event.target.textContent.trim() == '<<') {
+                        hover.innerHTML = 'Show';
+                        } else if (event.target.textContent.trim() == '>>') {
+                             hover.innerHTML = 'Hide';
+                        }
+                        hover.classList.add('tooltipA');
+                        hover.style.top = positionA.bottom + 5 + 'px';
+                        hover.style.left = positionA.left  - 3 + 'px';
+                        document.body.append(hover);
+
+                    })
+                     
+                     thirdDiv.addEventListener('mouseout', (event) => {
+                        hover.style.display = 'none';
+                     });
+                      
+                     
+
+                    
+                    // Add these touch event handlers for firstDiv
+    firstDiv.addEventListener('touchstart', (event) => {
+        let positionA1 = firstDiv.getBoundingClientRect();
+        hover2 = document.createElement('span');
+        hover2.innerHTML = 'Close';
+        hover2.classList.add('tooltipA');
+        hover2.style.top = positionA1.bottom + 5 + 'px';
+        hover2.style.left = positionA1.left + 'px';
+        document.body.append(hover2);
+    
+    // Add a timeout to automatically hide the tooltip after a delay (like 1 second)
+        setTimeout(() => {
+            if (hover2 && hover2.parentNode) {
+            hover2.style.display = 'none';
+            }
+        }, 200);
+    });
+
+firstDiv.addEventListener('touchend', (event) => {
+    // Hide the tooltip when touch ends
+    if (hover2 && hover2.parentNode) {
+        hover2.style.display = 'none';
+    }
+});
+
+firstDiv.addEventListener('touchcancel', (event) => {
+    // Also hide on touch cancel (when touch is interrupted)
+    if (hover2 && hover2.parentNode) {
+        hover2.style.display = 'none';
+    }
+});
+
+// Your existing mouse events
+firstDiv.addEventListener('mouseover', (event) => {
+    let positionA1 = firstDiv.getBoundingClientRect();
+    hover2 = document.createElement('span');
+    hover2.innerHTML = 'Close';
+    hover2.classList.add('tooltipA');
+    hover2.style.top = positionA1.bottom + 5 + 'px';
+    hover2.style.left = positionA1.left + 'px';
+    document.body.append(hover2);
+});
+
+firstDiv.addEventListener('mouseout', (event) => {
+    if (hover2 && hover2.parentNode) {
+        hover2.style.display = 'none';
+    }
+});
+
+
+                  
+                     finalA.addEventListener('mouseover', (event) => {
+                        let positionB1 = finalA.getBoundingClientRect();
+                        hover3 = document.createElement('span');
+                        hover3.innerHTML = 'Close';
+                        hover3.classList.add('tooltipA');
+                        hover3.style.top = positionB1.bottom + 5 + 'px';
+                        hover3.style.left = positionB1.left + 'px';
+                        document.body.append(hover3);
+                     })
+                     finalA.addEventListener('mouseout', (event) => {
+                        if (hover3 && hover3.parentNode) {
+                            hover3.style.display = 'none';
+                        }
+                     });
+
+
+                     finalA.addEventListener('click', (event) => {
+                        bckdrp.style.display = 'none';
+                        document.body.classList.remove('gridding');
+                        if (notice) {
+                            notice.style.display = 'none';
+                        }
+                        divB.style.visibility = 'hidden';
+                        finale = true;
+                     })
+
+                     finalB.addEventListener('click', (event) => {
+                        if (event.target.closest('div.finalB')) {
+                            document.body.classList.remove('gridding');
+                            divB.style.visibility = 'hidden';
+                        finale = true;
+                            notice = document.createElement('span');
+                            notice.innerHTML = 'View post';
+                            notice.style.display = 'inline-block';
+                            notice.classList.add('styleNotice');
+                            let lastPosition = finalB.getBoundingClientRect();
+                            notice.style.top = lastPosition.top  - 19 + 'px';
+                            notice.style.left = lastPosition.left + 14 + 'px'; 
+                            
+                            document.body.append(notice);
+                            
+                            notice.addEventListener('click', (event) => {
+                                bckdrp.style.display = 'none';
+                                notice.style.display = 'none';    
+                               
+                                
+                                
+                            })
+                        }
+                        if (notice.style.display == 'inline-block') {
+                            finalB.style.display = 'none';
+                        }
+                       
+                    
+                     })
+                    
+        </script>
+    </body>
+</html>
